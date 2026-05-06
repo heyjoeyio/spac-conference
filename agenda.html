@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agenda 2026 | The SPAC Conference</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --navy: #0a122a;
+        --midnight: #060b19;
+        --ink: #121420;
+        --orange: #f0850a;
+        --cyan: #00c1c1;
+        --blue: #2b6ab2;
+        --paper: #f4f6f8;
+        --white: #ffffff;
+        --muted: #606572;
+        --line: rgba(18, 20, 32, 0.12);
+        --light-line: rgba(255, 255, 255, 0.14);
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: Poppins, Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .site-nav {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 40;
+        height: 84px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        padding: 0 44px;
+        background: rgba(6, 11, 25, 0.88);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(24px);
+      }
+
+      .logo {
+        width: 206px;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      nav span,
+      nav a {
+        color: inherit;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      nav a:visited,
+      nav a:hover,
+      nav a:focus-visible {
+        color: inherit;
+      }
+
+      .nav-cta {
+        color: var(--white);
+        background: var(--orange);
+        border-radius: 8px;
+        padding: 12px 17px;
+      }
+
+      .hero {
+        min-height: 86vh;
+        padding: 134px 44px 44px;
+        color: var(--white);
+        background-image:
+          linear-gradient(90deg, rgba(6, 11, 25, 0.98) 0%, rgba(6, 11, 25, 0.86) 48%, rgba(6, 11, 25, 0.46) 100%),
+          url("assets/agenda-hero-newbg.jpg");
+        background-position: center 42%;
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+
+      .hero-grid {
+        max-width: 1440px;
+        min-height: calc(86vh - 178px);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 88px minmax(0, 1fr);
+        gap: 36px;
+        align-items: stretch;
+      }
+
+      .hero-rail {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid var(--light-line);
+        border-radius: 8px;
+        padding: 20px 0;
+        background: rgba(255, 255, 255, 0.055);
+      }
+
+      .rail-text {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        color: rgba(255, 255, 255, 0.76);
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .rail-mark {
+        width: 8px;
+        height: 120px;
+        border-radius: 99px;
+        background: linear-gradient(180deg, var(--orange), rgba(240, 133, 10, 0.15));
+      }
+
+      .hero-copy {
+        align-self: end;
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--white);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 999px;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.075);
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .kicker::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--orange);
+      }
+
+      h1 {
+        max-width: 920px;
+        margin: 28px 0 24px;
+        font-size: clamp(52px, 6.6vw, 102px);
+        line-height: 0.94;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+
+      .hero-lead {
+        max-width: 780px;
+        color: rgba(255, 255, 255, 0.74);
+        font-size: 16px;
+        line-height: 1.75;
+      }
+
+      .day-tabs {
+        position: sticky;
+        top: 84px;
+        z-index: 20;
+        background: rgba(244, 246, 248, 0.9);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(20px);
+      }
+
+      .day-tabs-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 14px 44px;
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .tab-group {
+        display: flex;
+        gap: 10px;
+      }
+
+      .day-tab {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 10px 14px;
+        background: var(--white);
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .agenda-note {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      main {
+        background: var(--paper);
+      }
+
+      .agenda-wrap {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 78px 44px 96px;
+      }
+
+      .day {
+        display: grid;
+        grid-template-columns: minmax(260px, 0.34fr) minmax(0, 1fr);
+        gap: 42px;
+        margin-bottom: 88px;
+      }
+
+      .day:last-child {
+        margin-bottom: 0;
+      }
+
+      .day-header {
+        position: sticky;
+        top: 174px;
+        align-self: start;
+      }
+
+      .section-kicker {
+        color: var(--orange);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        margin: 10px 0 0;
+        font-size: clamp(34px, 4vw, 58px);
+        line-height: 1.02;
+        font-weight: 700;
+      }
+
+      .day-header p {
+        max-width: 320px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .session-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .session {
+        display: grid;
+        grid-template-columns: 172px minmax(0, 1fr);
+        gap: 28px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+        padding: 24px;
+        box-shadow: 0 20px 56px rgba(18, 20, 32, 0.06);
+      }
+
+      .session.featured {
+        background: var(--midnight);
+        color: var(--white);
+      }
+
+      .session.featured .session-title,
+      .session.featured .time,
+      .session.featured .speaker-name {
+        color: var(--white);
+      }
+
+      .session.featured .topics,
+      .session.featured .speaker-role {
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .time {
+        color: var(--blue);
+        font-size: 13px;
+        line-height: 1.35;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .session-title {
+        margin: 0;
+        color: var(--ink);
+        font-size: 22px;
+        line-height: 1.24;
+        font-weight: 700;
+      }
+
+      .topics {
+        margin: 16px 0 0;
+        padding-left: 19px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.62;
+      }
+
+      .topics li {
+        margin-bottom: 7px;
+      }
+
+      .speakers {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .speaker {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .headshot {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #e8e8e8;
+      }
+
+      .speaker-name,
+      .speaker-role {
+        margin: 0;
+      }
+
+      .speaker-name {
+        color: var(--ink);
+        font-size: 13px;
+        line-height: 1.3;
+        font-weight: 700;
+      }
+
+      .speaker-role {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .simple-session {
+        background: rgba(255, 255, 255, 0.74);
+      }
+
+      .stay-touch {
+        color: var(--white);
+        background:
+          linear-gradient(90deg, rgba(6, 11, 25, 0.96), rgba(6, 11, 25, 0.64)),
+          url("assets/venue-updates-cta.webp") center / cover no-repeat;
+        padding: 84px 44px;
+      }
+
+      .stay-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        display: block;
+      }
+
+      .stay-inner h2 {
+        color: var(--white);
+        margin: 0;
+      }
+
+      .stay-inner .section-kicker {
+        margin-bottom: 18px;
+      }
+
+      .stay-inner p {
+        max-width: 620px;
+        margin: 14px 0 0;
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.8;
+      }
+
+      .stay-inner .button {
+        margin-top: 28px;
+      }
+
+      .button {
+        position: relative;
+        min-height: 52px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        padding: 0 22px;
+        overflow: hidden;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: transform 180ms ease, box-shadow 220ms ease, background-color 220ms ease, border-color 220ms ease;
+      }
+
+      .button::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.24) 48%, transparent 100%);
+        transform: translateX(-120%);
+        transition: transform 420ms ease;
+      }
+
+      .button:hover,
+      .button:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 34px rgba(6, 11, 25, 0.18);
+      }
+
+      .button:hover::after,
+      .button:focus-visible::after {
+        transform: translateX(120%);
+      }
+
+      .button.primary {
+        color: var(--white);
+        background: var(--orange);
+      }
+
+      .button.primary:hover,
+      .button.primary:focus-visible {
+        background: #ff9417;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 700ms ease, transform 700ms ease;
+        transition-delay: var(--reveal-delay, 0ms);
+        will-change: opacity, transform;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .button,
+        .button::after,
+        .reveal {
+          transition: none;
+        }
+
+        .button:hover,
+        .button:focus-visible,
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      footer {
+        padding: 0;
+        background: #030712;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .footer-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(280px, 1.1fr) minmax(300px, 1.2fr) minmax(220px, 0.7fr);
+        gap: 44px;
+        padding: 58px 44px 38px;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .footer-inner strong {
+        color: var(--white);
+      }
+
+      .footer-brand img {
+        width: 210px;
+        margin-bottom: 20px;
+      }
+
+      .footer-brand p,
+      .footer-contact p {
+        margin: 0;
+      }
+
+      .footer-brand p {
+        max-width: 380px;
+      }
+
+      .footer-social {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      .footer-social a {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        padding: 7px 12px;
+        color: var(--white);
+        font-size: 11px;
+        font-weight: 700;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .footer-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 28px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .footer-menu a,
+      .footer-contact a {
+        color: rgba(255, 255, 255, 0.78);
+        text-decoration: none;
+      }
+
+      .footer-menu a:hover,
+      .footer-contact a:hover {
+        color: var(--orange);
+      }
+
+      .footer-contact strong {
+        display: block;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+
+      .footer-bottom {
+        max-width: 1440px;
+        margin: 0 auto;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 22px 44px 34px;
+        color: rgba(255, 255, 255, 0.48);
+        font-size: 11px;
+        line-height: 1.7;
+        text-align: center;
+      }
+
+      @media (max-width: 1120px) {
+        nav span:not(.nav-cta) { display: none; }
+
+        .hero-grid,
+        .day {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-rail {
+          display: none;
+        }
+
+        .day-header {
+          position: static;
+        }
+
+        .footer-inner {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .site-nav,
+        .hero,
+        .agenda-wrap,
+        .day-tabs-inner,
+        .stay-touch {
+          padding-left: 22px;
+          padding-right: 22px;
+        }
+
+        .hero {
+          padding-top: 122px;
+        }
+
+        .session {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .day-tabs-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .footer-inner {
+          grid-template-columns: 1fr;
+          padding: 46px 22px 34px;
+        }
+
+        .footer-menu {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-bottom {
+          padding-left: 22px;
+          padding-right: 22px;
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-nav">
+      <a href="index.html"><img class="logo" src="assets/spac-logo-white.svg" alt="The SPAC Conference"></a>
+      <nav aria-label="Primary navigation">
+        <a href="agenda.html">Agenda</a>
+        <span>Speakers</span>
+        <span>Sponsors</span>
+        <span>Considering a SPAC?</span>
+        <a href="venue.html">Venue</a>
+        <span>About</span>
+        <span>2025 Gallery</span>
+        <span>2025 On Demand</span>
+        <span class="nav-cta">Register</span>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <aside class="hero-rail" aria-hidden="true">
+          <div class="rail-text">June 9-10, 2026</div>
+          <div class="rail-mark"></div>
+          <div class="rail-text">Agenda</div>
+        </aside>
+
+        <div class="hero-copy">
+          <div class="kicker">The SPAC Conference 2026</div>
+          <h1>Agenda built around what matters now.</h1>
+          <p class="hero-lead">Now in its 9th year, The SPAC Conference has been shaped by continuous feedback from the community. Each year, the agenda is refined to reflect the most relevant topics and evolving dynamics of the SPAC market.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="day-tabs">
+      <div class="day-tabs-inner">
+        <div class="tab-group">
+          <a class="day-tab" href="#june-9">June 9 Sessions</a>
+          <a class="day-tab" href="#june-10">June 10 Sessions</a>
+        </div>
+        <div class="agenda-note">Westchester Country Club • New York</div>
+      </div>
+    </div>
+
+    <main>
+      <div class="agenda-wrap">
+        <section id="june-9" class="day">
+          <aside class="day-header">
+            <div class="section-kicker">Day One</div>
+            <h2>June 9 Sessions</h2>
+            <p>Opening afternoon sessions, public-company readiness, trust-account strategy, dinner, and the evening patio event.</p>
+          </aside>
+
+          <div class="session-list">
+            <article class="session simple-session">
+              <div class="time">1:30 PM</div>
+              <div><h3 class="session-title">Registration Opens</h3></div>
+            </article>
+
+            <article class="session simple-session">
+              <div class="time">2:30 PM</div>
+              <div><h3 class="session-title">Welcome Remarks</h3></div>
+            </article>
+
+            <article class="session">
+              <div class="time">2:35 PM - 3:00 PM</div>
+              <div>
+                <h3 class="session-title">Solo Presentation</h3>
+                <div class="speakers">
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/02/8.png" alt="Mitch Nussbaum">
+                    <div><p class="speaker-name">Mitch Nussbaum</p><p class="speaker-role">Co-Chair, Loeb &amp; Loeb</p></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="session">
+              <div class="time">3:05 PM - 3:45 PM</div>
+              <div>
+                <h3 class="session-title">Sector Opportunities: Where SPACs Remain a Competitive Path to Going Public</h3>
+                <ul class="topics">
+                  <li>AI infrastructure, crypto, industrial tech, healthcare IT, and energy transition industries are generating interest.</li>
+                  <li>SPACs remain viable where traditional IPO timing or storytelling is complex.</li>
+                  <li>Requires strong sponsor credibility and sector expertise.</li>
+                  <li>Clear capital use plan, not just balance sheet strength.</li>
+                  <li>Institutional PIPE support.</li>
+                </ul>
+                <div class="speakers">
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/04/SPAC-2026-Speakers-2.jpg" alt="Guy Barudin">
+                    <div><p class="speaker-name">Guy Barudin</p><p class="speaker-role">Managing Director, Investment Banking, Chardan</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/SPAC-2026-Speakers-3.png" alt="Joe Fede">
+                    <div><p class="speaker-name">Joe Fede</p><p class="speaker-role">Partner, CPA, Withum</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/15.png" alt="Dimitre Genov">
+                    <div><p class="speaker-name">Dimitre Genov</p><p class="speaker-role">Managing Director, Brookline Capital Markets</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/30.png" alt="Morris Zarif">
+                    <div><p class="speaker-name">Morris Zarif</p><p class="speaker-role">Founder and Managing Partner, Zarif Law Group</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/04/SPAC-2026-Speakers-6.png" alt="Brandon Sun">
+                    <div><p class="speaker-name">Brandon Sun</p><p class="speaker-role">Managing Director, Head of SPAC Investment Banking, Cohen &amp; Cohen Capital Markets</p></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="session">
+              <div class="time">3:50 PM - 4:30 PM</div>
+              <div>
+                <h3 class="session-title">Structuring the Right SPAC Transaction for All Parties</h3>
+                <ul class="topics">
+                  <li>Typical structural choice prioritizes one of three parties - sponsor, target, or investors.</li>
+                  <li>Valuation &amp; Capital Structuring</li>
+                  <li>Advisor Selection - Bulge bracket, boutique/specialist, deal size</li>
+                  <li>Counsel Participation, flexible terms, 2024 SEC rules expanded scope and liability</li>
+                  <li>Transaction Eras - 2019-21 boom, 2022-23 redemption crisis, 2024 rule changes, today's survivors market</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="session">
+              <div class="time">4:35 PM - 5:15 PM</div>
+              <div>
+                <h3 class="session-title">Preparing a Target for Public Company Readiness</h3>
+                <ul class="topics">
+                  <li>Financial controls, governance, FP&amp;A, and audit readiness must be in place before signing business combination.</li>
+                  <li>Earnout-based vesting.</li>
+                  <li>Performance triggers, including price, EBITDA, and revenue.</li>
+                  <li>Backstop agreements.</li>
+                  <li>Forward purchase agreements.</li>
+                </ul>
+                <div class="speakers">
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/14.png" alt="Edward Bechold">
+                    <div><p class="speaker-name">Edward Bechold</p><p class="speaker-role">Managing Director, CBIZ</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/SPAC-2026-Speakers-5.png" alt="Adam Berkaw">
+                    <div><p class="speaker-name">Adam Berkaw</p><p class="speaker-role">Partner, EGS</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/9.png" alt="Chris Brandes">
+                    <div><p class="speaker-name">Chris Brandes</p><p class="speaker-role">Partner, CFGI</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/20.png" alt="David Briones">
+                    <div><p class="speaker-name">David Briones</p><p class="speaker-role">CEO, Brio Financial Group</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/11.png" alt="Machua Millett">
+                    <div><p class="speaker-name">Machua Millett</p><p class="speaker-role">CIO, Lockton</p></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="session">
+              <div class="time">5:20 PM - 6:00 PM</div>
+              <div>
+                <h3 class="session-title">SPACs - Cash Management and Beyond: A Primer for First Time SPAC Issuers</h3>
+                <ul class="topics">
+                  <li>Understanding the SPAC cash lifecycle, from IPO trust accounts to de-SPAC deployment.</li>
+                  <li>Trust account mechanics and compliance.</li>
+                  <li>Interest income strategy.</li>
+                  <li>Redemption dynamics and liquidity planning.</li>
+                  <li>PIPE proceeds integration.</li>
+                </ul>
+                <div class="speakers">
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/04/56.png" alt="Tony Ditri">
+                    <div><p class="speaker-name">Tony Ditri</p><p class="speaker-role">Senior VP Business Development, BNY Investments Dreyfus</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/04/SPAC-2026-Speakers-5.png" alt="Carey Savio">
+                    <div><p class="speaker-name">Carey Savio</p><p class="speaker-role">Partner - Audit Services, Weaver</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/SPAC-2026-Speakers-1.png" alt="John Vessa">
+                    <div><p class="speaker-name">John Vessa</p><p class="speaker-role">Managing Director, The Harbor Group at Morgan Stanley Wealth Management</p></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="session simple-session">
+              <div class="time">6:00 PM - 7:00 PM</div>
+              <div><h3 class="session-title">Dinner</h3></div>
+            </article>
+
+            <article class="session simple-session">
+              <div class="time">7:00 PM - 10:00 PM</div>
+              <div><h3 class="session-title">Party on the Patio</h3></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="june-10" class="day">
+          <aside class="day-header">
+            <div class="section-kicker">Day Two</div>
+            <h2>June 10 Sessions</h2>
+            <p>Full-day program covering market conditions, de-SPAC execution, listing pathways, litigation, IR, governance, valuation, and closing reception.</p>
+          </aside>
+
+          <div class="session-list">
+            <article class="session simple-session">
+              <div class="time">8:00 AM</div>
+              <div><h3 class="session-title">Breakfast</h3></div>
+            </article>
+
+            <article class="session simple-session">
+              <div class="time">9:00 AM</div>
+              <div><h3 class="session-title">Introduction</h3></div>
+            </article>
+
+            <article class="session">
+              <div class="time">9:05 AM - 9:30 AM</div>
+              <div>
+                <h3 class="session-title">State of the Market</h3>
+                <div class="speakers">
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/04/SPAC-2026-Speakers-4.png" alt="Doug Ellenoff">
+                    <div><p class="speaker-name">Doug Ellenoff</p><p class="speaker-role">Partner, EGS</p></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="session">
+              <div class="time">9:35 AM - 10:15 AM</div>
+              <div>
+                <h3 class="session-title">De-SPAC Execution: What Actually Matters</h3>
+                <ul class="topics">
+                  <li>Redemptions planning begins at IPO, not at merger announcement.</li>
+                  <li>Backstop capital and non-traditional PIPE investors are increasingly critical.</li>
+                  <li>Retail investor communication strategy is essential.</li>
+                  <li>Earnouts bridge valuation gaps without destroying alignment.</li>
+                  <li>Operational readiness for public markets must start 6-12 months pre-close.</li>
+                </ul>
+                <div class="speakers">
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/02/3.png" alt="Desiree Carlo">
+                    <div><p class="speaker-name">Desiree Carlo</p><p class="speaker-role">Senior Vice President, Laurel Hill Advisory Group</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/02/7.png" alt="Jenn Calabrese">
+                    <div><p class="speaker-name">Jenn Calabrese</p><p class="speaker-role">Founder &amp; CEO, Calabrese Consulting</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/02/5.png" alt="Yelena Dunaevsky">
+                    <div><p class="speaker-name">Yelena Dunaevsky</p><p class="speaker-role">Partner/SVP, Transactional Insurance, Woodruff Sawyer</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/04/SPAC-2026-Speakers.jpg" alt="Meaghan Miller">
+                    <div><p class="speaker-name">Meaghan Miller</p><p class="speaker-role">VP Global Capital Markets, DFIN</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/SPAC-2026-Speakers-8.png" alt="Roger Salazar">
+                    <div><p class="speaker-name">Roger Salazar</p><p class="speaker-role">Managing Director, Head of Global Capital Markets, ARC Group Securities</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/02/2.png" alt="Caitlyn Van Valin">
+                    <div><p class="speaker-name">Caitlyn Van Valin</p><p class="speaker-role">EVP Corporate Development, Odyssey Trust Company</p></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="session">
+              <div class="time">10:20 AM - 11:00 AM</div>
+              <div>
+                <h3 class="session-title">As SPACs and IPOs Rebound, How Companies Evaluate Their Listing Path</h3>
+                <ul class="topics">
+                  <li>Comparing and contrasting primary listing alternatives: SPAC merger and traditional IPO.</li>
+                  <li>Key considerations: float and trading dynamics, valuation, investor base development, analyst coverage, and timing.</li>
+                  <li>Sector and stage of development considerations.</li>
+                  <li>How these journey evaluations evolve over time.</li>
+                  <li>Dual-track (SPAC and IPO) considerations.</li>
+                </ul>
+                <div class="speakers">
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/29.png" alt="Karim Anani">
+                    <div><p class="speaker-name">Karim Anani</p><p class="speaker-role">Global Transactions Accounting Advisory Leader, Ernst &amp; Young</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/28-1.png" alt="Mark Schwartz">
+                    <div><p class="speaker-name">Mark Schwartz</p><p class="speaker-role">IPO, SPAC, and Private Advisory Leader, Ernst &amp; Young</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/04/SPAC-2026-Speakers-6.png" alt="Brandon Sun">
+                    <div><p class="speaker-name">Brandon Sun</p><p class="speaker-role">Managing Director, Head of SPAC Investment Banking, Cohen &amp; Cohen Capital Markets</p></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="session simple-session">
+              <div class="time">11:00 AM - 11:30 AM</div>
+              <div><h3 class="session-title">Networking Break</h3></div>
+            </article>
+
+            <article class="session">
+              <div class="time">11:30 AM - 12:10 PM</div>
+              <div>
+                <h3 class="session-title">Litigation &amp; Enforcement Trends Shaping the Next Phase of the SPAC Market</h3>
+                <ul class="topics">
+                  <li>Evolving SEC enforcement priorities.</li>
+                  <li>Disclosure liability trends.</li>
+                  <li>Sponsor and director exposure.</li>
+                  <li>De-SPAC transaction lawsuits.</li>
+                  <li>Best practices to mitigate risk.</li>
+                </ul>
+                <div class="speakers">
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/10.png" alt="Cynthia Anandajayasekeram">
+                    <div><p class="speaker-name">Cynthia Anandajayasekeram</p><p class="speaker-role">Partner, Ogier</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/SPAC-2026-Speakers.png" alt="Steven Nelson">
+                    <div><p class="speaker-name">Steven Nelson</p><p class="speaker-role">President &amp; Chairman, Continental Stock Transfer &amp; Trust</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/16.png" alt="Michael Tomasulo">
+                    <div><p class="speaker-name">Michael Tomasulo</p><p class="speaker-role">Senior Managing Partner, The Baldwin Group</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/04/SPAC-2026-Speakers.png" alt="Perrie Weiner">
+                    <div><p class="speaker-name">Perrie Weiner</p><p class="speaker-role">Partner, Baker McKenzie</p></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="session simple-session">
+              <div class="time">12:10 PM - 1:10 PM</div>
+              <div><h3 class="session-title">Lunch</h3></div>
+            </article>
+
+            <article class="session">
+              <div class="time">1:10 PM - 1:50 PM</div>
+              <div>
+                <h3 class="session-title">Cross-Border SPAC Transactions in a Resurgent Global Market</h3>
+                <ul class="topics">
+                  <li>Why international targets are showing renewed interest in SPAC listings.</li>
+                  <li>Valuation gaps between U.S. and non-U.S. markets create opportunity.</li>
+                  <li>U.S.-listed SPACs remain attractive gateways to deep liquidity pools.</li>
+                  <li>Dual-track optionality, including SPAC plus local IPO.</li>
+                  <li>PIPE participation from global investors.</li>
+                </ul>
+                <div class="speakers">
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/40.png" alt="Andrew Barker">
+                    <div><p class="speaker-name">Andrew Barker</p><p class="speaker-role">Partner, Walkers (Cayman) LLP</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/SPAC-2026-Speakers-10.png" alt="Drew Bernstein">
+                    <div><p class="speaker-name">Drew Bernstein</p><p class="speaker-role">Co-Chairman and Co-CEO, MarcumAsia</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/37.png" alt="Alexandra Low">
+                    <div><p class="speaker-name">Alexandra Low</p><p class="speaker-role">Partner, Appleby (Cayman) Ltd</p></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="session">
+              <div class="time">1:55 PM - 2:35 PM</div>
+              <div>
+                <h3 class="session-title">Building Market Support: IR, Liquidity, and Trading Dynamics for Newly Public Companies</h3>
+                <ul class="topics">
+                  <li>Establishing a compelling IR narrative.</li>
+                  <li>Identifying and engaging the right long-term shareholders.</li>
+                  <li>Securing analyst coverage and leveraging it to broaden visibility and credibility.</li>
+                  <li>Understanding volatility, lock-up expirations, and market-making activity.</li>
+                  <li>Managing disclosure obligations and financial printing, from IPO, SPAC formation, and de-SPAC filings to post-listing SEC reporting.</li>
+                  <li>Positioning for follow-on offerings, uplistings, and sustained market support.</li>
+                </ul>
+                <div class="speakers">
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/SPAC-2026-Speakers-9.png" alt="Alyssa Barry">
+                    <div><p class="speaker-name">Alyssa Barry</p><p class="speaker-role">President, Investor Relations, Alliance Advisors</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/04/SPAC-2026-Speakers-3.jpg" alt="Brian Cavalli">
+                    <div><p class="speaker-name">Brian Cavalli</p><p class="speaker-role">Director of Sales, Edgar Agents</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/21.png" alt="James Cotto">
+                    <div><p class="speaker-name">James Cotto</p><p class="speaker-role">Managing Director, The Cotto Wealth Management Group at Morgan Stanley</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/42.png" alt="Crocker Coulson">
+                    <div><p class="speaker-name">Crocker Coulson</p><p class="speaker-role">CEO, AUM Advisors</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/32.png" alt="Seth Farbman">
+                    <div><p class="speaker-name">Seth Farbman</p><p class="speaker-role">Chairman and President, VStock Transfer, LLC</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/SPAC-2026-Speakers-7.png" alt="Zaia Lawando">
+                    <div><p class="speaker-name">Zaia Lawando</p><p class="speaker-role">Founder &amp; CEO, The IR Studio</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/04/62.jpg" alt="Balaji Muthukrishnan">
+                    <div><p class="speaker-name">Balaji Muthukrishnan</p><p class="speaker-role">COO, DataTracks Services Private Limited</p></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="session">
+              <div class="time">2:45 PM - 3:25 PM</div>
+              <div>
+                <h3 class="session-title">What Targets Should Consider Before Choosing a SPAC</h3>
+                <ul class="topics">
+                  <li>Does the sponsor add strategic value beyond capital?</li>
+                  <li>Access to PIPE and institutional relationships.</li>
+                  <li>Experience taking companies public.</li>
+                  <li>Alignment structure and promote terms.</li>
+                  <li>Realistic valuation expectations.</li>
+                </ul>
+                <div class="speakers">
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/SPAC-2026-Speakers-2.png" alt="Jocelyn Arel">
+                    <div><p class="speaker-name">Jocelyn Arel</p><p class="speaker-role">Partner, Goodwin Procter</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/02/1.png" alt="Mike Blankenship">
+                    <div><p class="speaker-name">Mike Blankenship</p><p class="speaker-role">Managing Partner, Houston &amp; Co-Chair, Capital Markets Practice, Winston &amp; Strawn</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/33.png" alt="Meredith Laitner">
+                    <div><p class="speaker-name">Meredith Laitner</p><p class="speaker-role">Partner, EGS</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/12.png" alt="Peter Wright">
+                    <div><p class="speaker-name">Peter Wright</p><p class="speaker-role">CEO, McKinley Acquisition Corp.</p></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="session simple-session">
+              <div class="time">3:30 PM - 4:00 PM</div>
+              <div><h3 class="session-title">Networking Break</h3></div>
+            </article>
+
+            <article class="session">
+              <div class="time">4:00 PM - 4:40 PM</div>
+              <div>
+                <h3 class="session-title">Regulatory &amp; Governance Landscape</h3>
+                <ul class="topics">
+                  <li>SEC scrutiny on projections and disclosures remains elevated.</li>
+                  <li>Clearer guardrails around financial forecasts.</li>
+                  <li>Increased focus on board independence and governance standards.</li>
+                  <li>Alignment of sponsor promote with long-term performance.</li>
+                  <li>Litigation risk management now standard in deal planning.</li>
+                </ul>
+                <div class="speakers">
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/39.png" alt="Chaz Churchwell">
+                    <div><p class="speaker-name">Chaz Churchwell</p><p class="speaker-role">Owner, Churchwell Insurance Agency</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/43.png" alt="Matthew Gray">
+                    <div><p class="speaker-name">Matthew Gray</p><p class="speaker-role">Partner, EGS</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/44.png" alt="Steven Kreit">
+                    <div><p class="speaker-name">Steven Kreit</p><p class="speaker-role">Founding Partner and Managing Partner</p></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="session">
+              <div class="time">4:45 PM - 5:25 PM</div>
+              <div>
+                <h3 class="session-title">Capital Markets, Valuation &amp; PIPE Trends: The Shift to More Realistic Valuations</h3>
+                <ul class="topics">
+                  <li>The 2020-2021 SPAC boom vs. today's rationalized market.</li>
+                  <li>Valuations anchored to realistic, achievable, and risk-adjusted projections.</li>
+                  <li>Multiple valuation approaches are used as appropriate and available.</li>
+                  <li>Earnout structures are more common and tied to the projections.</li>
+                  <li>The earnout is fair valued to account for the probability that projections are not achieved, which lowers the consideration on Day 1.</li>
+                </ul>
+                <div class="speakers">
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/03/SPAC-2026-Speakers-2-1.png" alt="John Agogliati">
+                    <div><p class="speaker-name">John Agogliati</p><p class="speaker-role">Senior Managing Director, Marshall &amp; Stevens</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/04/SPAC-2026-Speakers-2.png" alt="Giovanni Caruso">
+                    <div><p class="speaker-name">Giovanni Caruso</p><p class="speaker-role">Co-Chair SPACs, Loeb &amp; Loeb</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/04/SPAC-2026-Speakers-3.png" alt="Joe Tonnos">
+                    <div><p class="speaker-name">Joe Tonnos</p><p class="speaker-role">Managing Director, Investment Banking, Roth Capital Partners</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/04/SPAC-2026-Speakers-1.png" alt="Marc Van Tricht">
+                    <div><p class="speaker-name">Marc Van Tricht</p><p class="speaker-role">Head of Capital Markets, EarlyBirdCapital Inc.</p></div>
+                  </div>
+                  <div class="speaker">
+                    <img class="headshot" src="assets/agenda-headshots/2026/02/6.png" alt="Gaurav Verma">
+                    <div><p class="speaker-name">Gaurav Verma</p><p class="speaker-role">Co-Head of Investment Banking, D. Boral Capital</p></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="session simple-session">
+              <div class="time">5:30 PM - 7:00 PM</div>
+              <div><h3 class="session-title">Cocktail Reception</h3></div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <section class="stay-touch">
+      <div class="stay-inner">
+        <div>
+          <div class="section-kicker">Stay in Touch</div>
+          <h2>Sign up to receive conference updates</h2>
+          <p>Get the latest information on The SPAC Conference as new event details, programming, and attendee resources become available.</p>
+        </div>
+        <a class="button primary" href="https://spacconference.com/#newsletter">Sign Up</a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="assets/dealflow-logo-white.svg" alt="DealFlow Events">
+          <p>DealFlow Events is proud to be celebrating more than 20 years of industry events. We thank our conference attendees and corporate sponsors for this achievement, and we look forward to seeing you at a DealFlow Event.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/dealflowfinancialproducts/" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://x.com/dealflow" target="_blank" rel="noopener">X</a>
+          </div>
+        </div>
+        <ul class="footer-menu" aria-label="Footer navigation">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="agenda.html">Agenda</a></li>
+          <li><a href="https://spacconference.com/sponsors/">Sponsors</a></li>
+          <li><a href="venue.html">Venue</a></li>
+          <li><a href="https://spacconference.com/private-companies/">Considering a SPAC?</a></li>
+          <li><a href="https://spacconference.com/about/">About</a></li>
+          <li><a href="https://spacconference.com/archive/">Archive</a></li>
+          <li><a href="https://spacconference.com/contact/">Contact Us</a></li>
+          <li><a href="https://dealflowevents.com/" target="_blank" rel="noopener">DealFlow Events</a></li>
+          <li><a href="https://spacconference.com/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="https://dealflowevents.com/cancellation-transfer-policy/" target="_blank" rel="noopener">Cancellation &amp; Transfer Policy</a></li>
+        </ul>
+        <div class="footer-contact">
+          <p><strong>Have Questions?</strong>Call <a href="tel:+15168768006">(516) 876-8006</a><br>Email <a href="mailto:team@dealflowevents.com">team@dealflowevents.com</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; DealFlow Financial Products, Inc. (d/b/a DealFlow Events). All rights reserved. DealFlow Events&trade; and The SPAC Conference&trade; are trademarks of DealFlow Financial Products, Inc.</div>
+    </footer>
+    <script src="assets/interactions.js"></script>
+  </body>
+</html>
